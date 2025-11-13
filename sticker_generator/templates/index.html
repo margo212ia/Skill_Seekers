@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Sticker Generator 🎨</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Cool Sticker Generator</h1>
+            <p>Create amazing custom stickers in seconds!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <div class="control-section">
+                    <h3>📝 Text</h3>
+                    <div class="control-group">
+                        <label for="text">Sticker Text</label>
+                        <textarea id="text" rows="3" placeholder="Enter your text...">Cool Sticker</textarea>
+                    </div>
+                    <div class="control-group">
+                        <label for="fontSize">Font Size: <span id="fontSizeValue">48</span>px</label>
+                        <input type="range" id="fontSize" min="20" max="120" value="48">
+                    </div>
+                    <div class="control-group">
+                        <label for="textColor">Text Color</label>
+                        <input type="color" id="textColor" value="#FFFFFF">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>🎨 Background</h3>
+                    <div class="control-group">
+                        <label for="bgColor">Background Color</label>
+                        <input type="color" id="bgColor" value="#FF6B6B">
+                    </div>
+                    <div class="control-group checkbox-group">
+                        <input type="checkbox" id="useGradient">
+                        <label for="useGradient">Use Gradient</label>
+                    </div>
+                    <div class="control-group gradient-controls" style="display: none;">
+                        <label for="gradientColor">Gradient Color</label>
+                        <input type="color" id="gradientColor" value="#4ECDC4">
+                    </div>
+                    <div class="control-group gradient-controls" style="display: none;">
+                        <label for="gradientDirection">Direction</label>
+                        <select id="gradientDirection">
+                            <option value="horizontal">Horizontal</option>
+                            <option value="vertical">Vertical</option>
+                            <option value="diagonal">Diagonal</option>
+                            <option value="radial">Radial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>📐 Shape & Size</h3>
+                    <div class="control-group">
+                        <label for="shape">Shape</label>
+                        <select id="shape">
+                            <option value="rounded">Rounded Rectangle</option>
+                            <option value="circle">Circle</option>
+                            <option value="rectangle">Rectangle</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="width">Width: <span id="widthValue">400</span>px</label>
+                        <input type="range" id="width" min="200" max="800" value="400" step="50">
+                    </div>
+                    <div class="control-group">
+                        <label for="height">Height: <span id="heightValue">400</span>px</label>
+                        <input type="range" id="height" min="200" max="800" value="400" step="50">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>🖼️ Border & Effects</h3>
+                    <div class="control-group">
+                        <label for="borderWidth">Border Width: <span id="borderWidthValue">0</span>px</label>
+                        <input type="range" id="borderWidth" min="0" max="20" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="borderColor">Border Color</label>
+                        <input type="color" id="borderColor" value="#000000">
+                    </div>
+                    <div class="control-group checkbox-group">
+                        <input type="checkbox" id="shadow">
+                        <label for="shadow">Add Shadow</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn btn-primary">✨ Generate Sticker</button>
+                    <button id="downloadBtn" class="btn btn-secondary" disabled>⬇️ Download PNG</button>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <h3>Preview</h3>
+                <div class="preview-container">
+                    <div id="preview" class="preview-placeholder">
+                        <p>👆 Click "Generate Sticker" to see your design</p>
+                    </div>
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating your sticker...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
